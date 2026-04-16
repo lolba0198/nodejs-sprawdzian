@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zadanie 2</title>
+</head>
+<body>
+    <input type="text" id="rekrut" placeholder="imie rekruta">
+    <input type="number" id="sila" placeholder="siła">
+    <button id="submit">Wyślij OKOK++</button>
+
+    <pre id="wynik+++"></pre>
+
+    <script>
+        document.getElementById("submit").onclick = function () {
+            const dane = {
+                rekrut: document.getElementById("rekrut").value,
+                sila: parseInt(document.getElementById("sila").value)
+            };
+
+            // ZMIANA: Adres musi być zgodny z serwerem (/dodaj)
+            fetch("/dodaj", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }, // Dodaj to dla pewności
+                body: JSON.stringify(dane)
+            })
+            .then(res => res.json())
+            .then(json => {
+                document.getElementById("wynik+++").innerText = JSON.stringify(json, null, 4);
+            });
+        }
+    </script>
+</body>
+</html>
